@@ -37,7 +37,11 @@ export default function DetailIncident() {
   useEffect(() => {
     charger();
   }, [charger]);
-
+// Actualiser l'historique des statuts
+async function actualiserHistorique() {
+    const historique = await api.historique(id);
+    setHistorique(historique);
+}
   async function changerStatut(nouveauStatut) {
     try {
       const miseAJour = await api.changerStatutIncident(id, nouveauStatut);
@@ -72,6 +76,12 @@ export default function DetailIncident() {
       </dl>
       <section>
         <h2>Historique</h2>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+
+    <button className="bouton" onClick={actualiserHistorique}>
+        Actualiser
+    </button>
+</div>
 
         {erreurHistorique && <p role="alert">{erreurHistorique}</p>}
 
