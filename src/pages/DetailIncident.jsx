@@ -6,10 +6,13 @@ import Chargement, { MessageErreur } from '../components/EtatsAffichage';
 const STATUTS = ['OUVERT', 'ASSIGNE', 'EN_COURS', 'RESOLU', 'FERME'];
 
 export default function DetailIncident() {
+  
   const { id } = useParams();
   const [incident, setIncident] = useState(null);
   const [poste, setPoste] = useState(null);
   const [erreur, setErreur] = useState(null);
+  const [historique, setHistorique] = useState(null);
+  const [erreurHistorique, setErreurHistorique] = useState('');
 
   const charger = useCallback(() => {
     api
@@ -21,6 +24,15 @@ export default function DetailIncident() {
       .then(setPoste)
       .catch((e) => setErreur(e.message));
   }, [id]);
+  
+  useEffect(() => {
+  setHistorique(null);
+  setErreurHistorique('');
+
+  api.historique(id)
+    .then(setHistorique)
+    .catch(() => setErreurHistorique("Impossible de charger l’historique."));
+}, [id]);
 
   useEffect(() => {
     charger();
@@ -58,8 +70,31 @@ export default function DetailIncident() {
         <dt>Technicien assigné</dt>
         <dd>{incident.technicienAssigne || 'Aucun'}</dd>
       </dl>
+      <section>
+        <h2>Historique</h2>
 
+        {erreurHistorique && <p role="alert">{erreurHistorique}</p>}
+
+        {!erreurHistorique && historique === null && (
+          <p>Chargement de l’historique…</p>
+        )}
+
+        {historique?.length === 0 && (
+          <p>Aucun changement de statut.</p>
+        )}
+
+        <ul>
+          {historique?.map((transition, index) => (
+            <li key={index}>
+              {transition.ancienStatut} → {transition.nouveauStatut}
+              {' — '}
+              {new Date(transition.horodatage).toLocaleString('fr-CA')}
+            </li>
+          ))}
+        </ul>
+      </section>
       <div className="actions-statut">
+        
         <p>Changer le statut :</p>
         {STATUTS.map((statut) => (
           <button
