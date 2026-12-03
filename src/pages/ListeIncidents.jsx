@@ -31,11 +31,16 @@ export default function ListeIncidents() {
   return (
     <section>
       <div className="entete-page">
-        <h1>Incidents</h1>
+    <h1>Incidents</h1>
+    <div>
         <Link className="bouton bouton--principal" to="/incidents/nouveau">
-          + Signaler un incident
+            + Signaler un incident
         </Link>
-      </div>
+        <a className="bouton" href="/api/incidents/export">
+            Exporter CSV
+        </a>
+    </div>
+</div>
 
       <div className="barre-filtres">
         <label>
