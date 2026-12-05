@@ -35,7 +35,9 @@ export const api = {
   trouverPoste: (id) => appel(`/postes/${id}`),
 
   // Incidents
-  listerIncidents: () => appel('/incidents'),
+  // Lister les incidents avec les filtres
+listerIncidents: (filtres = '') =>
+    appel(`/incidents${filtres}`),
   trouverIncident: (id) => appel(`/incidents/${id}`),
   historique: (id) => appel(`/incidents/${id}/historique`),
   creerIncident: (donnees) =>
