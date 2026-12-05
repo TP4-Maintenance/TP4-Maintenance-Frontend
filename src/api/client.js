@@ -14,7 +14,8 @@ async function traiterReponse(reponse) {
   if (reponse.status === 204) {
     return null;
   }
-  return reponse.json();
+  const texte = await reponse.text();
+return texte ? JSON.parse(texte) : null;
 }
 
 async function appel(chemin, options = {}) {
@@ -37,7 +38,16 @@ export const api = {
   // Incidents
   listerIncidents: () => appel('/incidents'),
   trouverIncident: (id) => appel(`/incidents/${id}`),
-  historique: (id) => appel(`/incidents/${id}/historique`),
+  historique: (id) => appel(`/incidents/${id}/historique`),// Récupérer les commentaires
+listerCommentaires: (id) =>
+    appel(`/incidents/${id}/commentaires`),
+
+// Ajouter un commentaire
+ajouterCommentaire: (id, texte, auteur) =>
+    appel(`/incidents/${id}/commentaires`, {
+        method: 'POST',
+        body: JSON.stringify({ texte, auteur })
+    }),
   creerIncident: (donnees) =>
     appel('/incidents', { method: 'POST', body: JSON.stringify(donnees) }),
   changerStatutIncident: (id, statut) =>
