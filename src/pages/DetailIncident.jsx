@@ -19,12 +19,15 @@ export default function DetailIncident() {
   const [texte, setTexte] = useState('');
   const [auteur, setAuteur] = useState('');
   const [erreurCommentaire, setErreurCommentaire] = useState('');
+  // Statut sélectionné par l'utilisateur
+const [statutChoisi, setStatutChoisi] = useState('');
 
   const charger = useCallback(() => {
     api
       .trouverIncident(id)
       .then((incidentCharge) => {
         setIncident(incidentCharge);
+        setStatutChoisi(incidentCharge.statut);
         return api.trouverPoste(incidentCharge.posteId);
       })
       .then(setPoste)
@@ -35,6 +38,7 @@ export default function DetailIncident() {
   useEffect(() => {
     setHistorique(null);
     setErreurHistorique('');
+    
 
     api.historique(id)
       .then(setHistorique)
@@ -63,14 +67,19 @@ export default function DetailIncident() {
   }
 
   // Changer le statut
-  async function changerStatut(nouveauStatut) {
-    try {
-      const miseAJour = await api.changerStatutIncident(id, nouveauStatut);
-      setIncident(miseAJour);
-    } catch (e) {
-      setErreur(e.message);
-    }
+ // Enregistrer le statut sélectionné
+async function changerStatut() {
+  try {
+    const miseAJour = await api.changerStatutIncident(id, statutChoisi);
+    setIncident(miseAJour);
+
+    // Actualiser automatiquement l'historique
+    await actualiserHistorique();
+
+  } catch (e) {
+    setErreur(e.message);
   }
+}
 
   // Ajouter un commentaire
   async function envoyerCommentaire(e) {
@@ -130,9 +139,8 @@ export default function DetailIncident() {
 
         <h2>Historique</h2>
 
-        <button className="bouton" onClick={actualiserHistorique}>
-          Actualiser
-        </button>
+        <button className="bouton bouton--principal" onClick={changerStatut}
+        disabled={statutChoisi === incident.statut}>Enregistrer</button>
 
         {erreurHistorique && <p role="alert">{erreurHistorique}</p>}
 
@@ -162,15 +170,17 @@ export default function DetailIncident() {
         <p>Changer le statut :</p>
 
         {STATUTS.map((statut) => (
-          <button
-            key={statut}
-            className="bouton"
-            disabled={statut === incident.statut}
-            onClick={() => changerStatut(statut)}
-          >
-            {statut}
-          </button>
-        ))}
+      <button
+        key={statut}
+        className={statut === statutChoisi
+          ? 'bouton bouton--principal'
+          : 'bouton'}
+        onClick={() => setStatutChoisi(statut)}
+      >
+        {statut}
+      </button>
+    ))}
+      
 
       </div>
 
