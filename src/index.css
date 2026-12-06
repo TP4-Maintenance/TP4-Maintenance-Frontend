@@ -5,6 +5,7 @@
   --couleur-primaire-fonce: #09554E;
   --couleur-accent: #10B981;
   --couleur-accent-pale: #DDF4ED;
+--couleur-bandeau: #DDF4ED;
   --couleur-illustration-claire: #B9DED5;
   --couleur-fond: #F3F6F6;
   --couleur-surface: #FFFFFF;
@@ -421,6 +422,29 @@ button, a, input, select, textarea {
   max-width: 450px;
 }
 
+/* Bandeau d'accueil avec la photo du laboratoire */
+.accueil-photo {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--couleur-bandeau);
+}
+
+.accueil-photo > div {
+  padding: 32px;
+}
+
+.accueil-photo .photo-laboratoire {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+  object-position: center 58%;
+  mask-image: linear-gradient(to right, transparent, black 25%);
+}
+
 .carte-filtres {
   margin-bottom: var(--espacement);
 }
@@ -742,6 +766,27 @@ input:focus, select:focus, textarea:focus {
   font-size: .9rem;
 }
 
+/* Page de signalement */
+.page-signalement {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-bordure);
+  box-shadow: var(--ombre);
+}
+
+.page-signalement h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-signalement .formulaire {
+  width: 100%;
+  max-width: 100%;
+}
+
 /* 8. ADAPTATION AUX PETITS ÉCRANS */
 @media (max-width: 1100px) {
   .details-incident {
@@ -785,6 +830,17 @@ input:focus, select:focus, textarea:focus {
   }
   .accueil .illustration-maintenance {
     display: none;
+  }
+  .accueil-photo {
+    padding: 0;
+  }
+  .accueil-photo > div {
+    padding: 22px;
+  }
+  .accueil-photo .photo-laboratoire {
+    height: 160px;
+    min-height: 0;
+    mask-image: none;
   }
   .champs-ligne, .fiche-details {
     grid-template-columns: 1fr;
