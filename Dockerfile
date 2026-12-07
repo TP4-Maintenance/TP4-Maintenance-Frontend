@@ -15,4 +15,4 @@ RUN apk update && apk upgrade --no-cache
 USER nginx
 COPY --from=builder --chown=nginx:nginx /app/dist /usr/share/nginx/html
 EXPOSE 8080
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["nginx", "-g", "daemon off;"] #idk is it good
