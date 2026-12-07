@@ -13,6 +13,6 @@ FROM nginxinc/nginx-unprivileged:alpine
 USER root 
 RUN apk update && apk upgrade --no-cache
 USER nginx
-COPY --from=builder --chown=nginx:nginx /app/dist /usr/share/nginx/html
+COPY --from=builder --chmod=644 /app/dist  /usr/share/nginx/html
 EXPOSE 8080
-CMD ["nginx", "-g", "daemon off;"] #idk is it good
+CMD ["nginx", "-g", "daemon off;"]
