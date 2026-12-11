@@ -28,3 +28,5 @@ spec:
         - name: config
           configMap:
             name: frontend-config
+      imagePullSecrets:
+        - name: ghcr-secret
