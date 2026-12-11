@@ -10,4 +10,4 @@ config:
   apiUrl: /api
 ingress:
   className: nginx
-  host: ""        # à ne pas oublier
+  host: 20.25.220.118.nip.io        # à ne pas oublier
