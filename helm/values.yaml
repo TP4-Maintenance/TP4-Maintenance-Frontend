@@ -1,0 +1,13 @@
+image:
+  repository: ghcr.io/tp4-maintenance/incidents-labo-frontend
+  tag: latest
+replicaCount: 1
+containerPort: 80
+service:
+  type: ClusterIP
+  port: 80
+config:
+  apiUrl: /api
+ingress:
+  className: nginx
+  host: ""        # à ne pas oublier

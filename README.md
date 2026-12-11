@@ -1,4 +1,4 @@
-# incidents-labo-api — Frontend
+# IT.lab — Frontend
 
 ![Build](https://github.com/KevinEJean/TP4-Maintenance-Frontend/actions/workflows/pipeline-ci.yml/badge.svg)
 
@@ -45,11 +45,23 @@ donc codée en dur dans le frontend.
 | `/incidents/nouveau` | Signaler un incident | Formulaire de création |
 | `/incidents/:id` | Détail d'un incident | Détails + changement de statut |
 
-## Personnalisation attendue
+## Personnalisation du frontend 
 
-Ce code de base est volontairement simple et **sans bogue injecté** : votre équipe doit se l'approprier
-en retravaillant la mise en page, les composants, la navigation et l'identité visuelle (logo, nom,
-palette) — voir `ENONCE_PROJET.md` pour les exigences précises.
+- Ajout d'une navigation latérale.
+- Modification des couleurs et des styles CSS.
+- Réorganisation des pages et des formulaires.
+- Intégration des nouvelles fonctionnalités du backend.
+
+## Fonctionnalités ajoutées
+
+- Historique des changements de statut.
+- Filtres par priorité, statut, local et dates.
+- Export des incidents au format CSV.
+- Ajout et consultation des commentaires.
+
+## Utilisation de l'intelligence artificielle
+
+ChatGPT a été utilisé pour le CSS et aider à la réorganisation visuelle des composants JSX.
 
 ## État du build
 
