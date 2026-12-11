@@ -60,7 +60,7 @@ export default function ListeLocaux() {
         </div>
 
         <span className="compteur">
-          {locaux.length} local(aux)
+          {locaux.length} locaux
         </span>
 
       </div>
