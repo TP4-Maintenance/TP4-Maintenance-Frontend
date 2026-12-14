@@ -67,3 +67,4 @@ ChatGPT a été utilisé pour le CSS et aider à la réorganisation visuelle des
 
 <!-- Remplacez OWNER/REPO par l'organisation et le dépôt réels de votre équipe -->
 ![Frontend CI](https://github.com/OWNER/REPO/actions/workflows/frontend-ci.yml/badge.svg)
+

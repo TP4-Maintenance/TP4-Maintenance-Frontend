@@ -15,6 +15,9 @@ export default defineConfig({
     },
   },
   preview: {
+    host: '20.25.220.118.nip.io',
+    port: 4173,
     allowedHosts: true,
+    cors: true
   },
 })
