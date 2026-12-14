@@ -37,7 +37,7 @@ spec:
       containers:
         - name: frontend
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
-          imagePullPolicy: IfNotPresent
+            tag: sha-<full-commit-sha>
 
           ports:
             - name: http
