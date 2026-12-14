@@ -9,3 +9,10 @@ service:
 ingress:
   className: nginx
   host: 20.25.220.118.nip.io
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
