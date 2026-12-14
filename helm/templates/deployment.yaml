@@ -37,7 +37,7 @@ spec:
       containers:
         - name: frontend
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
-            tag: sha-<full-commit-sha>
+          tag: "sha-REPLACE_WITH_FULL_COMMIT_SHA"
 
           ports:
             - name: http
