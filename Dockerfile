@@ -1,15 +1,18 @@
-FROM node:24-alpine
+FROM node:24-alpine AS builder
 WORKDIR /app
 
 COPY package*.json ./
 RUN npm ci
 
 COPY . .
-
 ARG VITE_API_URL
 ENV VITE_API_URL=$VITE_API_URL
-
 RUN npm run build
 
-EXPOSE 4173
-CMD ["npx", "vite", "preview", "--host", "0.0.0.0", "--port", "4173"]
+FROM nginxinc/nginx-unprivileged:alpine
+USER root 
+RUN apk update && apk upgrade --no-cache
+USER nginx
+COPY --from=builder --chmod=644 /app/dist  /usr/share/nginx/html
+EXPOSE 8080
+CMD ["nginx", "-g", "daemon off;"]

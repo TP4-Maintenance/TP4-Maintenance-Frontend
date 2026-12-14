@@ -3,5 +3,4 @@ kind: ConfigMap
 metadata:
   name: frontend-config
 data:
-  config.js: |
-    window.__APP_CONFIG__ = { apiUrl: "{{ .Values.config.apiUrl }}" };
+  APP_NAME: "itlab-frontend"
