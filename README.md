@@ -1,6 +1,6 @@
 # IT.lab — Frontend
 
-![Build](https://github.com/KevinEJean/TP4-Maintenance-Frontend/actions/workflows/pipeline-ci.yml/badge.svg)
+L'application est déployée à l'adresse suivante : https://itlab-tp.northcentralus.cloudapp.azure.com/
 
 Interface React (Vite) permettant de consulter les locaux et postes, signaler des incidents et suivre
 leur résolution. Elle consomme l'API REST du dossier `backend/` (aucune donnée simulée/mockée).
@@ -65,6 +65,5 @@ ChatGPT a été utilisé pour le CSS et aider à la réorganisation visuelle des
 
 ## État du build
 
-<!-- Remplacez OWNER/REPO par l'organisation et le dépôt réels de votre équipe -->
-![Frontend CI](https://github.com/OWNER/REPO/actions/workflows/frontend-ci.yml/badge.svg)
+![Build](https://github.com/KevinEJean/TP4-Maintenance-Frontend/actions/workflows/pipeline-ci.yml/badge.svg)
 
